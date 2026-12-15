@@ -1,46 +1,37 @@
 # WishWeave — Idea to Build Canvas
 
-WishWeave is a small, browser-based creative app inspired by a simple problem I ran into while using a community wishlist: a good idea can look new simply because related ideas are hard to find.
+WishWeave is a small browser app that turns a rough idea into a simple build plan. I made it after using a community wishlist, where a good idea can look new just because related ideas are hard to find. It comes from my AWS Builder Center Wishlist idea, "Show Related Wishes Before I Post."
+
+**Live demo:** https://mamun-abdu.github.io/wishweave-showcase/
 
 ## What it does
 
-- Lets a builder write a rough idea without polishing it first.
+- Lets you write a rough idea without polishing it first.
 - Turns the idea into a small build canvas: problem, audience, possible solution, and next step.
-- Generates lightweight tags from the text.
-- Compares the idea with a small demo library and surfaces related concepts.
-- Saves drafts locally in the browser.
-- Requires no account and no external API.
+- Suggests a few tags from the text.
+- Compares the idea with a small demo library and shows related concepts.
+- Lets you copy the build canvas or save drafts in the browser.
 
-The matching is intentionally simple and transparent. It is not pretending to be an AI search engine; the point is to make the workflow useful first.
+The matching is simple on purpose, so you can see how it works. It doesn't use an account or any external API, and nothing is sent anywhere.
 
-## AWS deployment
+## Run it locally
 
-This project is a static web app and can be hosted with **AWS Amplify Hosting**.
+No build step is needed. Open `index.html` in a browser.
 
-1. Put `index.html` in a public GitHub repository.
-2. Open the AWS Amplify console.
-3. Choose **New app → Host web app → GitHub**.
-4. Authorize the AWS Amplify GitHub App and select this repository.
-5. Keep the default build settings for a static site if Amplify presents them, then choose **Save and deploy**.
-6. Open the generated `amplifyapp.com` URL and test the app.
+## Deploying on AWS Amplify Hosting
 
-## Architecture
+WishWeave is a static site, so it can be hosted with AWS Amplify Hosting:
 
-User → WishWeave static web app → browser localStorage
+1. Open the AWS Amplify console and choose **New app → Host web app → GitHub**.
+2. Authorize the AWS Amplify GitHub App and select this repository.
+3. Keep the default build settings for a static site, then choose **Save and deploy**.
+4. Open the generated `amplifyapp.com` URL and test the app.
 
-AWS layer:
+## Files
 
-GitHub repository → AWS Amplify Hosting → deployed HTTPS web app
-
-The app deliberately keeps the prototype small. Amplify Hosting is the AWS service used for deployment and delivery.
-
-## Challenge connection
-
-The concept is inspired by my AWS Builder Center Wishlist idea, "Show Related Wishes Before I Post." The showcase version turns that idea into a working interactive prototype instead of leaving it as a wish.
-
-## Local run
-
-No build step is required. Open `index.html` in a browser.
+- `index.html`: the whole app (HTML, CSS and JavaScript in one file)
+- `ARTICLE_OUTLINE.md`: outline for a write-up about the project
+- `LICENSE`: MIT
 
 ## Notes
 
